@@ -33,13 +33,19 @@ Se propone usar una cámara para tomar una foto al estudiante que solicita el pr
 ** IV. DESARROLLO DEL PROYECTO **
 Inicialmente se deben identificar cuales son las características básicas de la OV3640 y su funcionamiento.
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20Frontal.jpg)
-![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20Frontal.jpg)
+![]https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20trasera.jpg)
 
- 
+Como se puede ver en las imágenes esta cámara viene en un pequeño empaque tipo huella. Es un sensor de imagen de baja tensión, alto rendimiento de 1/4 de pulgada, y con una resolución de visualización máxima de 2048x1546 pixeles, es decir formato QXGA(Quad extended graphic array) que se traduce en 3.1Megapixeles. Para el control de esta camara existen dos interfaces posibles; la primera es la interfaz MIPI y la segunda es un protocolo propio de Omnivision conocido como SCCB.
+
+Explicaremos brevemente en que consiste cada uno.
+* **Interfaz MIPI**
+La "Mobile industry processor interface" es un protocolo bidireccional de alta velocidad destinado principalmente a la transmisión de imágenes y video entre cámaras y hosts dentro de una red de dispositivos M-PHY basados ​​en UniPro y multicapas. Funciona mediante puerto serial. Adicionalmente mendiante esta interfaz( más especificamente la de comunicación de interprocesadores (ICP))se pueden conectar una segunda cámara sin necesidad de un puerto dual serial.
+
+Por otro lado el SCCB o Serial camera control bus es un protocolo diseñado por Omnivision y es el clon del protocolo I2C, de hecho de acuerdo a la documentación que encontramos, esta cámara puede comunicarse mediante I2C teniendo algunas precauciones a la hora de conectarla.
+
+
 ![Señales de entrada y salida de la cámara OV3640](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36401.png)
 
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
 
 ![Clock](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/clock1.jpg)
-
-![Frontal OV7670](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Frontal.jpg)
