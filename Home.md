@@ -31,7 +31,10 @@ Se propone usar una cámara para tomar una foto al estudiante que solicita el pr
 *A lo largo de este documento se explicará porque la necesidad de usar dos cámaras diferentes
 
 ** IV. DESARROLLO DEL PROYECTO **
-Inicialmente se deben identificar los protocolos de comunicación que utiliza la cámara OV3640
+Inicialmente se deben identificar cuales son las características básicas de la OV3640 y su funcionamiento.
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20Frontal.jpg)
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20Frontal.jpg)
+
  
 ![Señales de entrada y salida de la cámara OV3640](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36401.png)
 
