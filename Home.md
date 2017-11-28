@@ -12,7 +12,7 @@ A continuación se mostrará el desarrollo para el montaje del módulo de la cá
 
 El proceso de préstamo de equipos en los laboratorios de ingeniería de la Universidad Nacional de Colombia es muy demorado y poco eficiente; muchas veces se generan filas innecesarias haciendo que se congestione y se pierda tiempo de la realización de las prácticas. Adicionalmente el espacio es muy estrecho y no se cuenta con lugares adecuados para disponer los equipos mientras se espera el momento de entrega. Además la metodología que utilizan a la hora de registrar quien y que equipos se prestan es obsoleta dado que todo se hace de manera manual por parte de los laboratoristas y se emplea una cantidad considerable de papel para los formatos de préstamo.Cabe mencionar también, que no existe una medida de seguridad suficiente para llevar el control, puesto que en el afán del préstamo muchas veces se opta por permitir que la persona que solicita los equipos pueda dejar un carné que no sea el suyo, lo cuál podría generar graves inconvenientes en caso de pérdida o robo. 
 
-** III. SOLUCIÓN PROPUESTA**
+**III. SOLUCIÓN PROPUESTA**
 
 Se propone usar una cámara para tomar una foto al estudiante que solicita el préstamo de manera que se pueda llevar un registro más estricto. Los requerimientos técnicos de esta propuesta son:
 
