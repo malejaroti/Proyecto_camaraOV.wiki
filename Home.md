@@ -41,3 +41,5 @@ Inicialmente se deben identificar cuales son las características básicas de la
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
 
 ![Clock](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/clock1.jpg)
+
+![Frontal OV7670](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Frontal.jpg)
