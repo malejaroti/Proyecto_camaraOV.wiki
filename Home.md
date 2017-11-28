@@ -33,3 +33,8 @@ Se propone usar una cámara para tomar una foto al estudiante que solicita el pr
 ** IV. DESARROLLO DEL PROYECTO **
 Inicialmente se deben identificar los protocolos de comunicación que utiliza la cámara OV3640
  
+![Señales de entrada y salida de la cámara OV3640](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36401.png)
+
+![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
+
+![Clock](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/clock1.jpg)
