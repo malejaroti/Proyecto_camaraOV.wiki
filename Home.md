@@ -16,12 +16,13 @@ El proceso de préstamo de equipos en los laboratorios de ingeniería de la Univ
 
 Se propone usar una cámara para tomar una foto al estudiante que solicita el préstamo de manera que se pueda llevar un registro más estricto. Los requerimientos técnicos de esta propuesta son:
 
-* Tarjeta programable Matrix Creator ![](Proyecto_camaraOV/creator-front-back.png)
-![](Proyecto_camaraOV/raspi.jpg)
+* Tarjeta programable Matrix Creator 
+![Matrix Creator](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/creator-front-back.png)
+
 * Cámaras OV3640- OV7670 *
 * Raspeberry Pi
 
-![](Proyecto_camaraOV/raspi.jpg)
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/raspi.jpg)
 
 * Arduino
 * Protoboard, jumpers, resistencias
