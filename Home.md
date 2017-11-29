@@ -82,3 +82,4 @@ Data
 ![OV7670 Trasera](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Trasera.jpg)
 
 ![Matriz](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/Matriz%20pixeles.png)
+![Diagrama Lm32](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/BloquesLM32.png)
