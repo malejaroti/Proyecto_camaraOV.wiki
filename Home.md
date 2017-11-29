@@ -43,8 +43,12 @@ La "Mobile industry processor interface" es un protocolo bidireccional de alta v
 
 Por otro lado el SCCB o Serial camera control bus es un protocolo diseñado por Omnivision y es el clon del protocolo I2C, de hecho de acuerdo a la documentación que encontramos, esta cámara puede comunicarse mediante I2C teniendo algunas precauciones a la hora de conectarla. A continuación el esquemático que provee el datasheet para mayor comprensión
 
+**III. SEÑALES DE ENTRADA Y SALIDA**
 
+Para el manejo apropiado de la cámara es necesario poder determinar las señales de entrada que esta misma requiere para su funcionamiento. Estas señales son necesarias generar de acuerdo a los requerimientos, de igual manera se debe poder leer las señales que la cámara arroja teniendo en cuenta la frecuencia que manejan y lo que cada una de ellas significan. En la figura se muestra el diagrama de funcionamiento de la cámara OV3640 y cada una de las señales que componen la toma de las imágenes.
 ![Señales de entrada y salida de la cámara OV3640](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36401.png)
+
+
 
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
 
