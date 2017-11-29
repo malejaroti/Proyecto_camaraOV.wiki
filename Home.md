@@ -80,6 +80,8 @@ Inicialmente VSync debe estar arriba indicando que no ha empezado a capturarse l
 
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
 
+![Tabla tiempos](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV36401.png)
+
 ![Clock](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/clock1.jpg)
 
 ![OV7670 Trasera](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Trasera.jpg)
