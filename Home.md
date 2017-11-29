@@ -41,13 +41,38 @@ Explicaremos brevemente en que consiste cada uno.
 * **Interfaz MIPI**
 La "Mobile industry processor interface" es un protocolo bidireccional de alta velocidad destinado principalmente a la transmisión de imágenes y video entre cámaras y hosts dentro de una red de dispositivos M-PHY basados ​​en UniPro y multicapas. Funciona mediante puerto serial. Adicionalmente mendiante esta interfaz( más especificamente la de comunicación de interprocesadores (ICP))se pueden conectar una segunda cámara sin necesidad de un puerto dual serial.
 
-Por otro lado el SCCB o Serial camera control bus es un protocolo diseñado por Omnivision y es el clon del protocolo I2C, de hecho de acuerdo a la documentación que encontramos, esta cámara puede comunicarse mediante I2C teniendo algunas precauciones a la hora de conectarla. A continuación el esquemático que provee el datasheet para mayor comprensión
+* **SCCB** Por otro lado el SCCB o Serial camera control bus es un protocolo diseñado por Omnivision y es el clon del protocolo I2C, de hecho de acuerdo a la documentación que encontramos, esta cámara puede comunicarse mediante I2C teniendo algunas precauciones a la hora de conectarla. A continuación el esquemático que provee el datasheet para mayor comprensión
 
 **III. SEÑALES DE ENTRADA Y SALIDA**
 
 Para el manejo apropiado de la cámara es necesario poder determinar las señales de entrada que esta misma requiere para su funcionamiento. Estas señales son necesarias generar de acuerdo a los requerimientos, de igual manera se debe poder leer las señales que la cámara arroja teniendo en cuenta la frecuencia que manejan y lo que cada una de ellas significan. En la figura se muestra el diagrama de funcionamiento de la cámara OV3640 y cada una de las señales que componen la toma de las imágenes.
+
 ![Señales de entrada y salida de la cámara OV3640](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36401.png)
 
+Vemos entonces que las señales que se tienen son:
+
+
+* **Señales de entrada de la cámara:**
+
+XVCLK
+PWDN
+Reset
+FREX
+SCL
+SDA
+
+De estas señales nos concentraremos por ahora en la XVCLK y en el Reset.
+
+La señal XVCLK es un reloj de entrada que debe tener un valor de 25 MHz, esta señal se generó a través de la FPGA, como la Matrix Creator posee un reloj de 50 MHz entonces se realizó un divisor de frecuencia a la mitad de esta para cumplir con los requisitos.
+
+
+* **Señales de salida de la cámara:**
+GPIO
+STROBE
+VSYNC
+HREF
+PCLK
+Data
 
 
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
