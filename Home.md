@@ -80,3 +80,5 @@ Data
 ![Clock](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/clock1.jpg)
 
 ![OV7670 Trasera](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Trasera.jpg)
+
+![Matriz](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/Matriz%20pixeles.png)
