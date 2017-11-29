@@ -67,13 +67,16 @@ La señal XVCLK es un reloj de entrada que debe tener un valor de 25 MHz, esta s
 
 
 * **Señales de salida de la cámara:**
-GPIO
-STROBE
-VSYNC
-HREF
-PCLK
-Data
+*GPIO
+*STROBE
+*VSYNC
+*HREF
+*PCLK
+*Data
 
+De estas señales nos vamos a concentrar en VSync, HRef, PClk y Data, que son las que componen la señal del píxel tomado. Cuando la cámara está siendo controlada por la interfaz DVP (Digital Video Port) se envían 10 bits de datos de salida en paralelo, sin embargo los formatos de las imagenes se expresan tan solo en 7 bits (del 2:9).
+
+Inicialmente VSync debe estar arriba indicando que no ha empezado a capturarse la imagen, unos tiempos (como se indica en el diagrama y en la tabla de tiempos) después del flanco de bajada Href sube y esto indica el inicio de una fila de la matriz de píxeles, simultaneamente la lectura de datos es válida. Cuando Href baja indica que se debe pasar a la siguiente fila, una vez Vsync vuelve a subir significa que ya se recorrió todo el arreglo (frame). Para verlo más claramente a continuación se tiene el diagrama de tiempos 
 
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
 
