@@ -54,16 +54,16 @@ Vemos entonces que las señales que se tienen son:
 
 * **Señales de entrada de la cámara:**
 
-XVCLK
-PWDN
-Reset
-FREX
-SCL
-SDA
+*XVCLK
+*PWDN
+*Reset
+*FREX
+*SCL
+*SDA
 
 De estas señales nos concentraremos por ahora en la XVCLK y en el Reset.
 
-La señal XVCLK es un reloj de entrada que debe tener un valor de 25 MHz, esta señal se generó a través de la FPGA, como la Matrix Creator posee un reloj de 50 MHz entonces se realizó un divisor de frecuencia a la mitad de esta para cumplir con los requisitos.
+La señal XVCLK es un reloj de entrada que debe tener un valor de 25 MHz, esta señal se generó a través de la FPGA, como la Matrix Creator posee un reloj de 50 MHz entonces se realizó un divisor de frecuencia a la mitad de esta para cumplir con los requisitos. Este divisor sale del pin P81 de la Matrix. Y está definido en en 
 
 
 * **Señales de salida de la cámara:**
