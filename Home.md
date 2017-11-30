@@ -40,9 +40,9 @@ Como se puede ver en las imágenes esta cámara viene en un pequeño empaque tip
 
 Explicaremos brevemente en que consiste cada uno.
 * **Interfaz MIPI**
-La "Mobile industry processor interface" es un protocolo bidireccional de alta velocidad destinado principalmente a la transmisión de imágenes y video entre cámaras y hosts dentro de una red de dispositivos M-PHY basados ​​en UniPro y multicapas. Funciona mediante puerto serial. Adicionalmente mendiante esta interfaz( más especificamente la de comunicación de interprocesadores (ICP))se pueden conectar una segunda cámara sin necesidad de un puerto dual serial.
+La "Mobile industry processor interface" es un protocolo bidireccional de alta velocidad destinado principalmente a la transmisión de imágenes y video entre cámaras y hosts dentro de una red de dispositivos M-PHY basados ​​en UniPro y multicapas. Funciona mediante puerto serial. Adicionalmente a través de esta interfaz( más especificamente la de comunicación de interprocesadores (ICP))se pueden conectar una segunda cámara sin necesidad de un puerto dual serial.
 
-* **SCCB** Por otro lado el SCCB o Serial camera control bus es un protocolo diseñado por Omnivision y es el clon del protocolo I2C, de hecho de acuerdo a la documentación que encontramos, esta cámara puede comunicarse mediante I2C teniendo algunas precauciones a la hora de conectarla. A continuación el esquemático que provee el datasheet para mayor comprensión
+* **SCCB** Por otro lado el SCCB o Serial camera control bus es un protocolo diseñado por Omnivision y es el clon del protocolo I2C, de hecho de acuerdo a la documentación que encontramos, esta cámara puede comunicarse mediante I2C teniendo algunas precauciones a la hora de conectarla. Cabe resaltar que esto es usado para el manejo de registros de la misma. 
 
 **III. SEÑALES DE ENTRADA Y SALIDA**
 
