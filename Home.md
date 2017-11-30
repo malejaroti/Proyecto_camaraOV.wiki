@@ -149,10 +149,14 @@ Básicamente es una memoria tipo pila en la que lee lo almacenado en el mismo or
 Si embargo el concepto era muy nuevo para nosotros y no logramos implementar algo util, dado que si bien no entendimos bien como funcionaba al momento de escribir el código. El mayor problema era que aun si la haciamos no tendríamos como probarla aún pues, la máquina de estados ( basada en el diagrama de tiempos) aún no estaba creada.
 
 Así que con ayuda de este repositorio : "https://github.com/linavejarano/pH-y-teclado/wiki/Medici%C3%B3n-de-pH-y-teclado" a nombre de Lina Vejarano, Nathaly Ruiz y Nelsón Díaz.
-Obtuvimos nuestra máquina de estados:
+Obtuvimos la máquina de estados, para la captura de la imagen:
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/estados_camara.png)
 
+Ahora bien, esta maquina funciona en teoría y prueba de eso, es lo que puede observarse en minicom, donde los datos de los pixeles, se envian por serial. Sin embargo la imagen nunca pudo ser visualizada dado que tampoco fue posible implementar la fifo, y como alternativa se planteó una memoria RAM, dentro del procesador, lo cual presentaba el inconveniente de que era posible que por el poco espacio con el que este cuenta, la imagen no cupiera en el mismo.
 
-Para la integración con el procesador se tuvo en cuenta que debía añadirse el periférico de la cámara. En la imagen se muestra el diagrama de implementación del procesador. 
+Una posible solución sería intentar implementar un periférico de SD para almacenar la imagen en la misma. Sin embargo nosotros hasta la fecha no hemos hecho dicha prueba.
+
+
+En cuanto a la integración con el procesador se tuvo en cuenta que debía añadirse el periférico de la cámara. Así que las carpetas de rtl y firmware están modificadas respectivamente para su implementación.
 
 ![Diagrama Lm32](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/BloquesLM32.png)
