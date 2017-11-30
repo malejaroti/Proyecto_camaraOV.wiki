@@ -84,6 +84,14 @@ En la siguiente tabla se ve más especificado la duración de cada estado de la 
 
 ![Tabla tiempos](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV36401.png)
 
+**MATRIZ DE PIXELES**
+
+Dentro de la matriz de sensores de la cámara se tiene una zona valida de pixeles, el resto de píxeles pertenecen a una región muerta donde se encuentran los dummy pixel que se utilizan para sincronización de las líneas y para poder solucionar algunos problemas físicos de los sensores. En la figura se muestra el tamaño real de la cámara en pixeles aprovechables 
+
+![Matriz](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/Matriz%20pixeles.png)
+
+La matriz de sensores es de 2072 columnas por 1568 filas, es decir 3'248.896 pixeles, de estos los píxeles activos están dentro de una región de 2048 columnas con 1536 filas, para un espacio de píxeles de  3'145.728, es decir los 3.1 Mpíxeles de resolución que indica el fabricante que posee la cámara.
+
 **RESULTADOS OBTENIDOS**
 
 Se alimento la cámara con la tensión requerida de 3,3 V y por medio del divisor de frecuencias de la FPGA se alimentó la señal XVCLK y se intentó obtener la señal PCLK. A continuación se muestran los resultados obtenidos 
@@ -95,13 +103,12 @@ De acuerdo al datasheet de la cámara estos deberían ser los tiempos de la señ
 
 ![PCLK](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV36402.png)
 
-**MATRIZ DE PIXELES**
+Como se puede observar las señales en el osciloscopio no concuerdan para nada con lo esperado y después de varios intentos en otros osciloscopios, alimentando directamente la Raspberry desde una toma corriente, sacando la señal de 25MHz con un generador de señales, no logramos que la camara respondiera como debía.
 
-Dentro de la matriz de sensores de la cámara se tiene una zona valida de pixeles, el resto de píxeles pertenecen a una región muerta donde se encuentran los dummy pixel que se utilizan para sincronización de las líneas y para poder solucionar algunos problemas físicos de los sensores. En la figura se muestra el tamaño real de la cámara en pixeles aprovechables 
+Así que optamos por cambiar de modelo y elegimos la OV7670.
 
-![Matriz](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/Matriz%20pixeles.png)
+**OV7670**
 
-La matriz de sensores es de 2072 columnas por 1568 filas, es decir 3'248.896 pixeles, de estos los píxeles activos están dentro de una región de 2048 columnas con 1536 filas, para un espacio de píxeles de  3'145.728, es decir los 3.1 Mpíxeles de resolución que indica el fabricante que posee la cámara.
 
 **IMPLEMENTACIÓN EN EL PROCESADOR LM32**
 
