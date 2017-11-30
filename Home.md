@@ -33,7 +33,7 @@ Se propone usar una cámara para tomar una foto al estudiante que solicita el pr
 ** IV. DESARROLLO DEL PROYECTO **
 Inicialmente se deben identificar cuales son las características básicas de la OV3640 y su funcionamiento.
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20Frontal.jpg)
-![]https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20trasera.jpg)
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20trasera.jpg)
 
 Como se puede ver en las imágenes esta cámara viene en un pequeño empaque tipo huella. Es un sensor de imagen de baja tensión, alto rendimiento de 1/4 de pulgada, y con una resolución de visualización máxima de 2048x1546 pixeles, es decir formato QXGA(Quad extended graphic array) que se traduce en 3.1Megapixeles. Para el control de esta camara existen dos interfaces posibles; la primera es la interfaz MIPI y la segunda es un protocolo propio de Omnivision conocido como SCCB.
 
@@ -105,6 +105,6 @@ La matriz de sensores es de 2072 columnas por 1568 filas, es decir 3'248.896 pix
 
 **IMPLEMENTACIÓN EN EL PROCESADOR LM32**
 
-Para el proyecto se tienen tres periféricos: el Boot Ram, la cámara y el divisor de frecuencias. Cada uno de los periféricos son manejados por el procesador LM32 y se comunican por medio del bus Wishbone en un sistema de maestros esclavos teniendo en cuenta también las interrupciones que se pueden dar en medio de los procesos. En la imagen se muestra el diagrama de implementación del procesador. 
+Para la integración con el procesador se tuvo en cuenta que debía añadirse el periférico de la cámara. En la imagen se muestra el diagrama de implementación del procesador. 
 
 ![Diagrama Lm32](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/BloquesLM32.png)
