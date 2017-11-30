@@ -80,9 +80,22 @@ Inicialmente VSync debe estar arriba indicando que no ha empezado a capturarse l
 
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
 
+En la siguiente tabla se ve más especificado la duración de cada estado de la señal, todos estos tiempos están relacionados a "tp" que en este caso es 14,86 ns.
+
 ![Tabla tiempos](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV36401.png)
 
+
+* **RESULTADOS OBTENIDOS**
+
+Se alimento la cámara con la tensión requerida de 3,3 V y por medio del divisor de frecuencias de la FPGA se alimentó la señal XVCLK y se intentó obtener la señal PCLK. A continuación se muestran los resultados obtenidos 
+
+
 ![Clock](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/clock1.jpg)
+
+De acuerdo al datasheet de la cámara estos deberían ser los tiempos de la señal PCLK respectivamente para la toma de cada dato.
+
+![PCLK](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV36402.png)
+
 
 ![OV7670 Trasera](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Trasera.jpg)
 
