@@ -105,5 +105,6 @@ La matriz de sensores es de 2072 columnas por 1568 filas, es decir 3'248.896 pix
 
 **IMPLEMENTACIÓN EN EL PROCESADOR LM32**
 
+Para el proyecto se tienen tres periféricos: el Boot Ram, la cámara y el divisor de frecuencias. Cada uno de los periféricos son manejados por el procesador LM32 y se comunican por medio del bus Wishbone en un sistema de maestros esclavos teniendo en cuenta también las interrupciones que se pueden dar en medio de los procesos. En la imagen se muestra el diagrama de implementación del procesador. 
 
 ![Diagrama Lm32](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/BloquesLM32.png)
