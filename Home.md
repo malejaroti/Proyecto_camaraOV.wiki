@@ -80,7 +80,7 @@ Inicialmente VSync debe estar arriba indicando que no ha empezado a capturarse l
 
 ![Señales de la cámara](https://github.com/Nestor0120/ProyectoDigital2/blob/master/Documentos%20y%20bibliografia/OV36402.png)
 
-En la siguiente tabla se ve más especificado la duración de cada estado de la señal, todos estos tiempos están relacionados a "tp" que en este caso es 14,86 ns.
+En la siguiente tabla se ve más especificado la duración de cada estado de la señal, todos estos tiempos están relacionados a "tp" que en este caso es 17,86 ns, o en frecuencia 56MHz.
 
 ![Tabla tiempos](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV36401.png)
 
@@ -117,10 +117,21 @@ Esta cámara también es de la familia Omnivision, a diferencia de la 3640, el s
 En cuanto a las imágenes, el formato por defecto es monococromático donde cada pixel puede tener un valor entre 0 y 255, siendo 0 el negro y blanco el 255.
 
 **Pruebas OV7670**
-Nuevamente el primer paso, fue comprobar si la camara en efecto servía, para esto decidimos hacer las pruebas con el Arduino UNO
+Nuevamente lo primero fue comprobar si la cámara servia, para esto realizamos nuevamente la prueba de señales. En este caso la frecuencia que le entra a XCLK podía ir de 10 a 48MHz, con una frecuencia típica de 24MHz, nosotros optamos por 25MHz para poder usar el código que ya teníamos. Esto es lo que obtuvimos al intentar visualizar PCLK.
+
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/pclk.jpeg)
+La señal aún está distorsionada. Los datos en pantalla se ven algo confusos pero la frecuencia era de 29MHz.
+Aunque tiene un mayor parecido a lo esperado (funciona igual que la otra cámara) la frecuencia que este deberia tener es de aproximadamente 35.7Mhz o en periodo 28ns . Por lo que se podría concluir que si bien la cámara funciona y genera algo, seguiamos teniendo fallos.
+
+Así que procedimos a probar otra alternativa y a hacer las pruebas con el Arduino UNO
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/arduino%20uno.jpg)
 
 Para esto nos basamos en un tutorial que encontramos en esta pagina : "http://www.instructables.com/id/OV7670-Arduino-Camera-Sensor-Module-Framecapture-T/"  donde dan un paso a paso para probarla. Sin embargo después de múltiples intentos por varios miembros del equipo, no logramos capturar la imagen, y en este momento aun desconocemos el porque. A continuación una imagen de lo que se esperaba obtener (sacada de esta página) 
+
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/pruebaconsola.jpg)
+
+y esto fue uno de los resultados obtenidos, donde se puede evidenciar que se queda esperando la imagen pero nunca la captura.
+ ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/pruebafallo.jpg)
 
 
 **IMPLEMENTACIÓN EN EL PROCESADOR LM32**
