@@ -117,11 +117,10 @@ Esta cámara también es de la familia Omnivision, a diferencia de la 3640, el s
 En cuanto a las imágenes, el formato por defecto es monococromático donde cada pixel puede tener un valor entre 0 y 255, siendo 0 el negro y blanco el 255.
 
 **Pruebas OV7670**
-Nuevamente lo primero fue comprobar si la cámara servia, para esto realizamos nuevamente la prueba de señales. En este caso la frecuencia que le entra a XCLK podía ir de 10 a 48MHz, con una frecuencia típica de 24MHz, nosotros optamos por 25MHz para poder usar el código que ya teníamos. Esto es lo que obtuvimos al intentar visualizar PCLK.
+Nuevamente lo primero fue comprobar si la cámara servia, para esto realizamos nuevamente la prueba de señales. En este caso la frecuencia que le entra a XCLK podía ir de 10 a 48MHz, con una frecuencia típica de 24MHz, nosotros optamos por 25MHz para poder usar el código que ya teníamos. Un elemento diferenciador en esta prueba fue el hecho de contar con un pinout oficial (inclusive impreso en la huella) que nos daba la seguridad de estar conectando las sondas y alimentado los pines correctament. Esto es lo que obtuvimos al intentar visualizar PCLK.
 
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/pclk.jpeg)
-La señal aún está distorsionada. Los datos en pantalla se ven algo confusos pero la frecuencia era de 29MHz.
-Aunque tiene un mayor parecido a lo esperado (funciona igual que la otra cámara) la frecuencia que este deberia tener es de aproximadamente 35.7Mhz o en periodo 28ns . Por lo que se podría concluir que si bien la cámara funciona y genera algo, seguiamos teniendo fallos.
+De nuevo la señal salía algo distorsionada, pero ahora es un poco más claro y parecido a lo esperado. Los datos en pantalla se ven algo confusos pero la frecuencia era de 29MHz. SIn embargo de acuerdo al datasheet la frecuencia que esta debería tener es de aproximadamente 35.7Mhz o en periodo 28ns. Por lo que se podría concluir que si bien la cámara funciona y genera algo, seguíamos teniendo fallos.
 
 Así que procedimos a probar otra alternativa y a hacer las pruebas con el Arduino UNO
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/arduino%20uno.jpg)
@@ -135,6 +134,24 @@ y esto fue uno de los resultados obtenidos, donde se puede evidenciar que se que
 
 
 **IMPLEMENTACIÓN EN EL PROCESADOR LM32**
+
+Dado que todas las primeras pruebas fueron infructuosas. Como última medida optamos por ir directamente a probar con el procesador y la matrix directamente. Cabe resaltar que no se menciono al inicio de este documento por cuestiones de orden, pero los primeros acercamientos a la cámara no fueron usándola físicamente sino, intentando analizar y entender algunos programas montados en la red que usaban modelos similares. El primer proyecto de referencia fue el que se encuentra en este link "https://embeddedmicro.com/tutorials/mojo-fpga-projects/hexapod/blob-tracking" donde se hacía uso de la OV2640 para un robot seguidor. Sin embargo, se nos complico mucho el entendimiento del mismo por varios factores: 
+
+*1. En el curso se pretende aprender a trabajar desde consola, para adquirir habilidades y claridad al momento de usar herramientas como lo son el ISE de Xilinx  (el cual trabajamos en el curso anterior). Este proyecto que tomamos de referencia utiliza códigos autogenerados por Xilinx, que si quieren implementarse fuera del programa, implica la descarga de librerías y conectar archivos que ni siquiera logramos encontrar en su totalidad.
+
+*2-Optamos por desistir de usar este código, y en cambio entender cuales y para que eran esos archivos, de manera tal que pudiéramos desarrollarlos nosotros mismos. Estos resultaron siendo los archivos vinculados a la FIFO, la cual es la memoria que requieren (en teoría ambas cámaras) para almacenar los pixeles que se reciben.
+La explicaremos a partir de esta imagen 
+
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/ejemplo%20FIFO%202.jpg)
+
+Básicamente es una memoria tipo pila en la que lee lo almacenado en el mismo orden en el que se escribió. La intención de usarla en estas cámaras es que en ningún momento la velocidad de escritura sea mayor a la de lectura puesto que la memoria se llenaría y no se procesarían los datos de manera correcta. De ahí su nombre "First in first out".
+
+Si embargo el concepto era muy nuevo para nosotros y no logramos implementar algo util, dado que si bien no entendimos bien como funcionaba al momento de escribir el código. El mayor problema era que aun si la haciamos no tendríamos como probarla aún pues, la máquina de estados ( basada en el diagrama de tiempos) aún no estaba creada.
+
+Así que con ayuda de este repositorio : "https://github.com/linavejarano/pH-y-teclado/wiki/Medici%C3%B3n-de-pH-y-teclado" a nombre de Lina Vejarano, Nathaly Ruiz y Nelsón Díaz.
+Obtuvimos nuestra máquina de estados:
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/estados_camara.png)
+
 
 Para la integración con el procesador se tuvo en cuenta que debía añadirse el periférico de la cámara. En la imagen se muestra el diagrama de implementación del procesador. 
 
