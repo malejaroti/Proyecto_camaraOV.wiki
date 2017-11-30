@@ -30,7 +30,8 @@ Se propone usar una cámara para tomar una foto al estudiante que solicita el pr
 
 *A lo largo de este documento se explicará porque la necesidad de usar dos cámaras diferentes
 
-** IV. DESARROLLO DEL PROYECTO **
+**IV. DESARROLLO DEL PROYECTO**
+
 Inicialmente se deben identificar cuales son las características básicas de la OV3640 y su funcionamiento.
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20Frontal.jpg)
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV3640%20trasera.jpg)
