@@ -114,6 +114,15 @@ En medio de esto, encontramos que el modelo OV7670 era mucho más usado y con ma
 Esta cámara también es de la familia Omnivision, a diferencia de la 3640, el sensor de imagen es de solo 656x488 (formato VGA), de los cuales 640X480 son activos, es decir 307200 pixeles.  No cuenta con protocolo MIPI. Solo cuanta con 8 bits de data. A continuación el diagrama de bloques para mayor detalle: 
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/Camaraint.png)
 
+En cuanto a las imágenes, el formato por defecto es monococromático donde cada pixel puede tener un valor entre 0 y 255, siendo 0 el negro y blanco el 255.
+
+**Pruebas OV7670**
+Nuevamente el primer paso, fue comprobar si la camara en efecto servía, para esto decidimos hacer las pruebas con el Arduino UNO
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/arduino%20uno.jpg)
+
+Para esto nos basamos en un tutorial que encontramos en esta pagina : "http://www.instructables.com/id/OV7670-Arduino-Camera-Sensor-Module-Framecapture-T/"  donde dan un paso a paso para probarla. Sin embargo después de múltiples intentos por varios miembros del equipo, no logramos capturar la imagen, y en este momento aun desconocemos el porque. A continuación una imagen de lo que se esperaba obtener (sacada de esta página) 
+
+
 **IMPLEMENTACIÓN EN EL PROCESADOR LM32**
 
 Para la integración con el procesador se tuvo en cuenta que debía añadirse el periférico de la cámara. En la imagen se muestra el diagrama de implementación del procesador. 
