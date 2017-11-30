@@ -74,7 +74,7 @@ La señal XVCLK es un reloj de entrada que debe tener un valor de 25 MHz, esta s
 *PCLK
 *Data
 
-De estas señales nos vamos a concentrar en VSync, HRef, PClk y Data, que son las que componen la señal del píxel tomado. Cuando la cámara está siendo controlada por la interfaz DVP (Digital Video Port) se envían 10 bits de datos de salida en paralelo, sin embargo los formatos de las imagenes se expresan tan solo en 7 bits (del 2:9).
+De estas señales nos vamos a concentrar en VSync, HRef, PClk y Data, que son las que componen la señal del píxel tomado. Cuando la cámara está siendo controlada por la interfaz DVP (Digital Video Port) se envían 10 bits de datos de salida en paralelo, sin embargo los formatos de las imagenes se expresan tan solo en 8 bits (del 2:9), es decir por Bytes. Dependiendo el formato un pixel puede ser un byte o dos.
 
 Inicialmente VSync debe estar arriba indicando que no ha empezado a capturarse la imagen, unos tiempos (como se indica en el diagrama y en la tabla de tiempos) después del flanco de bajada Href sube y esto indica el inicio de una fila de la matriz de píxeles, simultaneamente la lectura de datos es válida. Cuando Href baja indica que se debe pasar a la siguiente fila, una vez Vsync vuelve a subir significa que ya se recorrió todo el arreglo (frame). Para verlo más claramente a continuación se tiene el diagrama de tiempos 
 
@@ -103,12 +103,16 @@ De acuerdo al datasheet de la cámara estos deberían ser los tiempos de la señ
 
 ![PCLK](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV36402.png)
 
-Como se puede observar las señales en el osciloscopio no concuerdan para nada con lo esperado y después de varios intentos en otros osciloscopios, alimentando directamente la Raspberry desde una toma corriente, sacando la señal de 25MHz con un generador de señales, no logramos que la camara respondiera como debía.
+Como se puede observar las señales en el osciloscopio no concuerdan para nada con lo esperado y después de varios intentos en otros osciloscopios, alimentando directamente la Raspberry desde una toma corriente, sacando la señal de 25MHz con un generador de señales, no logramos que la cámara respondiera como debía. Cabe resaltar que estos problemas podrían deberse a que la documentación de esta cámara es escaza, tan así que la huella no tiene el pinout impreso, y tampoco la encontramos en Internet. Por lo que debimos guiarnos de los de otras camaras. 
 
-Así que optamos por cambiar de modelo y elegimos la OV7670.
+En medio de esto, encontramos que el modelo OV7670 era mucho más usado y con mayor documentación, así que bajo la intención de lograr sacar adelante el proyecto, optamos por cambiar nuestra cámara por esta.
 
 **OV7670**
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Frontal.jpg)
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/OV7670-Trasera.jpg)
 
+Esta cámara también es de la familia Omnivision, a diferencia de la 3640, el sensor de imagen es de solo 656x488 (formato VGA), de los cuales 640X480 son activos, es decir 307200 pixeles.  No cuenta con protocolo MIPI. Solo cuanta con 8 bits de data. A continuación el diagrama de bloques para mayor detalle: 
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/Camaraint.png)
 
 **IMPLEMENTACIÓN EN EL PROCESADOR LM32**
 
