@@ -139,7 +139,7 @@ Dado que todas las primeras pruebas fueron infructuosas. Como última medida opt
 
 *1. En el curso se pretende aprender a trabajar desde consola, para adquirir habilidades y claridad al momento de usar herramientas como lo son el ISE de Xilinx  (el cual trabajamos en el curso anterior). Este proyecto que tomamos de referencia utiliza códigos autogenerados por Xilinx, que si quieren implementarse fuera del programa, implica la descarga de librerías y conectar archivos que ni siquiera logramos encontrar en su totalidad.
 
-*2-Optamos por desistir de usar este código, y en cambio entender cuales y para que eran esos archivos, de manera tal que pudiéramos desarrollarlos nosotros mismos. Estos resultaron siendo los archivos vinculados a la FIFO, la cual es la memoria que requieren (en teoría ambas cámaras) para almacenar los pixeles que se reciben.
+*2-Optamos por desistir de usar este código, y en cambio entender cuales y para que eran esos archivos, de manera tal que pudiéramos desarrollarlos nosotros mismos. Estos resultaron siendo los archivos vinculados a la FIFO, la cual es la memoria que se requiere (teoricamente en ambas cámaras) para almacenar los pixeles que se reciben.
 La explicaremos a partir de esta imagen 
 
 ![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/ejemplo%20FIFO%202.jpg)
@@ -157,6 +157,27 @@ Ahora bien, esta maquina funciona en teoría y prueba de eso, es lo que puede ob
 Una posible solución sería intentar implementar un periférico de SD para almacenar la imagen en la misma. Sin embargo nosotros hasta la fecha no hemos hecho dicha prueba.
 
 
-En cuanto a la integración con el procesador se tuvo en cuenta que debía añadirse el periférico de la cámara. Así que las carpetas de rtl y firmware están modificadas respectivamente para su implementación.
+En cuanto a la integración con el procesador se tuvo en cuenta que debía añadirse el periférico de la cámara. 
+![Diagrama Lm32](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/BloquesLM32.png).
 
-![Diagrama Lm32](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/BloquesLM32.png)
+Así que se modifico la estructura de las carpetas del lm32 para su integración.
+ 
+*Modificaciones carpeta RTL*
+-Se añadió la carpeta wb_camera. Dentro de esta se encuentra:
+1. "camara.v" el cual es un archivo de verilog donde se instancian: un modulo de camara y otro de ram.
+2. "camara1.v" : Contiene la máquina de estados para la captura.
+3. "ram_cam.v": La memoría donde se supone se hace las veces de fifo, y se hacen procesos de lectura y escritura de acuerdo a si es dataIn o dataOut
+
+*Modificaciones carpeta FIRMWARE*
+Se añade la carpeta "camera". Esta contiene además de los archivos por defecto de un periférico, tres archivos muy importantes:
+*soc-hw.c : En este archivo se crean las funciones para la inicializacion de la cámara, para la captura de datos y para el fin de captura.
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/socc%20camara.png)
+*soc-hw.h : Aquí se instancian las funciones creadas en el archivo anterior.
+
+![](https://github.com/malejaroti/Proyecto_camaraOV/blob/master/soch%20camara.png)
+
+*main.c: Donde se llaman estas funciones 
+
+
+
+
